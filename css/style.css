@@ -448,6 +448,9 @@ section.padding-60 {
 .fact-item span {
   font-size: 14px;
 }
+.fact-item h2 span {
+  font-size: inherit;
+}
 
 .service-item {
   border: solid 1px #EFEFEF;
