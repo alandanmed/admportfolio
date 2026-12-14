@@ -98,6 +98,10 @@
 		<i class="fas fa-calendar"></i>Aug 2025 - Present
 	  </li>
 	  <li class="list-inline-item">
+		<i class="fab fa-youtube"></i>
+		<a href="https://www.youtube.com/watch?v=R4r2SMI9Fjg" target="_blank">Watch Demo Video</a>
+	  </li>
+	  <li class="list-inline-item">
 		<i class="fas fa-server"></i>
 		<a href="https://educast.library.gatech.edu/" target="_blank">View Live Website</a>
 	  </li>
@@ -110,29 +114,42 @@
 
       <!-- portfolio content -->
       <div class="portfolio-content mt-5">
+        <h3>Demo Video</h3>
+        <div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:20px;">
+          <iframe src="https://www.youtube.com/embed/R4r2SMI9Fjg" title="BUZZ AI VR Tour Guide demo video" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+
+        <div class="spacer" data-height="30"></div>
+
         <h3>Overview</h3>
-        <p>BUZZ is an AI tour guide built in C# and Unity for the Georgia Tech Vertically Integrated Project. It guides visitors through an immersive environment and answers their questions in context.</p>
-        <p>To keep answers accurate, BUZZ uses the Claude API but is grounded in a set of curated info cards, so it responds from vetted content instead of making things up.</p>
+        <p>BUZZ is an AI tour guide that lives inside the Georgia Tech immersive VR campus tour built by the Empathy Bytes Vertically Integrated Project. He is an animated Georgia Tech yellow jacket who visitors can summon in any room of the tour, then ask questions about what they are looking at, whether that is a historic artifact or a campus landmark.</p>
+        <p>The challenge with putting a large language model into a museum-style experience is trust. A general chatbot can sound confident and still be wrong. BUZZ uses the Claude API, but every answer is grounded in a curated set of info cards that the team writes and reviews, so he answers from vetted facts about the tour instead of guessing.</p>
+
+        <h3>How BUZZ Works</h3>
+        <p>A visitor can ask BUZZ a question in three ways: pick one of four preset questions from his menu, type a question on an on-screen VR keyboard, or simply speak it into the headset microphone. BUZZ answers in a speech bubble and reads the answer aloud, sentence by sentence, so the reply starts as soon as the first sentence is ready.</p>
+        <p>Behind the scenes, a question is combined with the info cards and sent to a small, fast Claude model so answers return in a couple of seconds. Spoken questions are first transcribed to text, and written answers are turned into a natural voice. Because a headset app should never hold a secret API key, all of these calls go through a small relay service that keeps the key safe on the server side. If the relay is not available, BUZZ falls back to preset offline answers so the tour never breaks.</p>
 
         <h3>What I Built</h3>
-        <p>I built the guide character and its conversation logic in Unity, connected it to the Claude API, and designed the info-card grounding that limits what BUZZ can say to reviewed material.</p>
-        <p>The grounding approach prevents hallucination and boosted engagement and helpfulness ratings by 92%.</p>
+        <p>I built BUZZ end to end in C# and Unity for Meta Quest. That included the character itself: an animated mascot that waves when he greets a visitor, walks, gestures with both hands while answering, and can be resized so he is comfortable to talk to in any room.</p>
+        <p>I also built the interaction layer for VR. BUZZ can be summoned with an "Ask Buzz" button using a hand poke, a controller laser, or the controller B button. While he is open, the tour's own map markers and exit spheres are turned off so presses only reach him, and they come back when he is dismissed.</p>
+        <p>On the AI side, I wrote the code that talks to Claude, the info-card knowledge files that ground his answers (including facts about the Einstein monument, the Rosa Parks sculpture, and Howard Finster's Paradise Garden), the voice input and spoken output, and the relay service. I also wrote a handoff guide so the next team can set up their own accounts and keep improving BUZZ without needing the original setup.</p>
 
         <h3>Key Features</h3>
         <p>
-          • AI tour guide built in C# and Unity<br>• Claude API grounded in curated info cards to prevent hallucination<br>• 92% boost in engagement and helpfulness ratings<br>• Part of the Empathy Bytes immersive VR experience
+          • Animated Georgia Tech mascot guide that can be summoned in every room of the tour<br>
+          • Questions by preset menu, on-screen keyboard, or voice<br>
+          • Claude-powered answers grounded in curated info cards to prevent hallucination<br>
+          • Spoken replies with a speech bubble that appears as the voice starts<br>
+          • Secure relay so no API key is ever stored in the headset app<br>
+          • Offline fallback answers when the network or relay is unavailable<br>
+          • Hand-poke, controller-laser, and button controls built for Meta Quest<br>
+          • 92% boost in engagement and helpfulness ratings<br>
+          • Handoff documentation so future team members can set up and extend BUZZ
         </p>
 
-        <h3>Demo Video</h3>
-        <p>A demo video of BUZZ is coming soon.</p>
-        <!-- When the video is uploaded, replace the line above with:
-        <div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:20px;">
-          <iframe src="VIDEO_EMBED_URL" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;" allowfullscreen></iframe>
-        </div>
-        -->
-
         <h3>Impact</h3>
-        <p>BUZZ taught me how to make an LLM dependable in a real product: constrain it with trusted content, test how people actually talk to it, and measure whether it helps. It also gave me experience shipping AI features inside a 3D engine.</p>
+        <p>Adding BUZZ boosted engagement and helpfulness ratings by 92%. Visitors no longer had to explore alone or read static labels; they could ask about the things they cared about and get a clear, trustworthy answer in the moment.</p>
+        <p>BUZZ taught me how to make an LLM dependable in a real product: constrain it with trusted content, protect credentials with a relay, plan for failure with offline answers, and design for the way people actually use VR. It also gave me experience shipping AI features inside a 3D engine, and writing the documentation a team needs to carry a project forward.</p>
       </div>
 
       <h3 class="section-title">Tech Stack</h3>
@@ -172,6 +189,24 @@
             <i><img width="22px" src="https://img.icons8.com/color/96/virtual-reality.png"></i>
             <h4 class="my-3">Meta XR</h4>
             <p class="mb-0">Used for VR interaction in the wider Meta Quest experience</p>
+          </div>
+          <div class="spacer" data-height="20"></div>
+        </div>
+
+        <div class="col-md-4 col-sm-6">
+          <div class="service-item text-center">
+            <i><img width="22px" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cloudflare/cloudflare-original.svg"></i>
+            <h4 class="my-3">Cloudflare Workers</h4>
+            <p class="mb-0">Used for the secure relay that keeps the API key off the headset</p>
+          </div>
+          <div class="spacer" data-height="20"></div>
+        </div>
+
+        <div class="col-md-4 col-sm-6">
+          <div class="service-item text-center">
+            <i><img width="22px" src="https://img.icons8.com/color/96/microphone.png"></i>
+            <h4 class="my-3">Speech-to-Text & Voice</h4>
+            <p class="mb-0">Used to transcribe spoken questions and speak BUZZ's answers aloud</p>
           </div>
           <div class="spacer" data-height="20"></div>
         </div>
